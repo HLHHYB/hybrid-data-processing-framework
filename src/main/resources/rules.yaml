@@ -1,0 +1,132 @@
+# 任务委派层规则配置文件
+# Task Delegation Layer Rules Configuration
+
+rules:
+  # 规则1：大文件使用Spark处理
+  - name: "Large File Rule"
+    description: "Files larger than 1GB should use Spark for better throughput"
+    condition: "dataSize > 1073741824"  # 1GB in bytes
+    action: "spark"
+    priority: 1
+    enabled: true
+    
+  # 规则2：低延迟要求使用Flink处理
+  - name: "Low Latency Rule"
+    description: "Time-sensitive tasks requiring response within 30 seconds use Flink"
+    condition: "latencyRequired < 30"
+    action: "flink"
+    priority: 2
+    enabled: true
+    
+  # 规则3：复杂转换使用Spark处理
+  - name: "Complex Transformation Rule"
+    description: "Complex data transformations use Spark for advanced analytics"
+    condition: "isComplexTransform == true"
+    action: "spark"
+    priority: 3
+    enabled: true
+    
+  # 规则4：Spark集群繁忙且紧急度低时排队
+  - name: "Spark Cluster Busy Rule"
+    description: "When Spark cluster is busy and urgency is low, queue for Spark"
+    condition: "sparkClusterBusy == true AND urgency == 'low'"
+    action: "queue_spark"
+    priority: 4
+    enabled: true
+    
+  # 规则5：默认规则 - 中等大小文件使用Flink
+  - name: "Default Medium File Rule"
+    description: "Medium-sized files (10MB - 1GB) use Flink by default"
+    condition: "dataSize >= 10485760 AND dataSize <= 1073741824"  # 10MB - 1GB
+    action: "flink"
+    priority: 5
+    enabled: true
+    
+  # 规则6：小文件使用Flink
+  - name: "Small File Rule"
+    description: "Small files (< 10MB) use Flink for quick processing"
+    condition: "dataSize < 10485760"  # 10MB
+    action: "flink"
+    priority: 6
+    enabled: true
+    
+  # 规则7：高优先级任务优先使用Flink
+  - name: "High Priority Rule"
+    description: "High priority tasks use Flink for immediate processing"
+    condition: "urgency == 'high'"
+    action: "flink"
+    priority: 7
+    enabled: true
+    
+  # 规则8：批处理作业使用Spark
+  - name: "Batch Processing Rule"
+    description: "Batch processing jobs use Spark for efficiency"
+    condition: "processingType == 'batch'"
+    action: "spark"
+    priority: 8
+    enabled: true
+
+# 默认配置
+defaults:
+  # 默认引擎选择
+  default_engine: "flink"
+  
+  # 超时设置
+  decision_timeout: "5s"
+  
+  # 集群状态检查
+  cluster_status_check: true
+  
+  # 负载均衡
+  load_balancing: true
+  
+  # 规则评估日志
+  log_decisions: true
+  
+  # 性能监控
+  performance_monitoring: true
+
+# 集群状态配置
+cluster_status:
+  # Spark集群状态检查
+  spark:
+    max_cpu_usage: 80.0     # 百分比
+    max_memory_usage: 85.0  # 百分比
+    max_queue_size: 100     # 任务数量
+    
+  # Flink集群状态检查
+  flink:
+    max_cpu_usage: 75.0     # 百分比
+    max_memory_usage: 80.0  # 百分比
+    max_task_slots: 200     # 任务槽数量
+
+# 数据大小阈值配置
+size_thresholds:
+  small_file: 10485760      # 10MB
+  medium_file: 104857600    # 100MB
+  large_file: 1073741824    # 1GB
+  huge_file: 10737418240    # 10GB
+
+# 延迟阈值配置
+latency_thresholds:
+  real_time: 5      # 5秒
+  near_real_time: 30    # 30秒
+  batch: 300        # 5分钟
+  
+# 复杂度评估配置
+complexity_factors:
+  # SQL操作复杂度权重
+  sql_operations:
+    select: 1
+    join: 3
+    group_by: 2
+    window_function: 4
+    subquery: 3
+    
+  # 数据转换复杂度权重
+  transformations:
+    filter: 1
+    map: 1
+    aggregate: 2
+    sort: 3
+    distinct: 2

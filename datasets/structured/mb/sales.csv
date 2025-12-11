@@ -1,0 +1,6 @@
+OrderID,Product,Quantity,Price,Date
+1001,Laptop,2,1200.00,2024-01-15
+1002,Mouse,5,25.00,2024-01-16
+1003,Keyboard,3,75.00,2024-01-17
+1004,Monitor,1,450.00,2024-01-18
+1005,Headset,4,85.00,2024-01-19

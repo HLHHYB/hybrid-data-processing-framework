@@ -1,0 +1,87 @@
+# 编译产物
+target/
+*.class
+*.log
+
+# SBT 特定
+.cache
+.history
+.lib/
+dist/*
+lib_managed/
+src_managed/
+project/boot/
+project/plugins/project/
+
+# IDE 配置
+.idea/
+.idea_modules/
+.bsp/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.metals/
+
+# 系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 备份文件
+*.bak
+*~
+*.swp
+*.swo
+
+# 临时文件
+test-data-*.csv
+*.tmp
+*.temp
+
+# 日志文件
+logs/*.log
+*.out
+
+# 密钥和敏感信息
+*.pem
+*.key
+.env
+secrets/
+
+# 数据库
+*.db
+*.sqlite
+
+# 输出目录
+output/
+
+# Kaggle API 配置（敏感信息）
+quick_setup_kaggle.sh
+KAGGLE_API_SETUP.md
+kaggle.json
+.kaggle/
+
+# 数据集文件（通常很大，不适合上传到 GitHub）
+# 用户可以通过 scripts/ 中的脚本下载数据
+datasets/downloads/
+datasets/processed/
+datasets/semi_structured_gb/
+datasets/semi_structured_mb/
+datasets/semi_structured_tens_gb/
+datasets/structured_gb/
+datasets/structured_mb/
+datasets/structured_tens_gb/
+datasets/unstructured_gb/
+datasets/unstructured_mb/
+datasets/unstructured_tens_gb/
+
+# 保留数据集目录结构但不包含实际文件
+!datasets/.gitkeep
+!datasets/downloads/.gitkeep
+!datasets/processed/.gitkeep
+
